@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Condominio</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+
+    <style>
+        /* Estilo para a cor de fundo do corpo */
+        .fundo-claro {
+            background-color: #e6f1f8;
+            /* Cor azul clara semelhante à da imagem */
+        }
+
+        /* Ajuste de estilo para o botão e seu ícone */
+        .btn-com-icone {
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-com-icone i {
+            margin-right: 8px;
+            /* Espaçamento entre o ícone e o texto */
+        }
+
+        .span-nome {
+            margin-right: 8px;
+        }
+
+        .img-logo {
+            margin-right: 3px;
+            width: 30px;
+        }
+
+        #custom-confirm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1050;
+        }
+
+        #custom-confirm-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        #custom-confirm-message {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #custom-confirm-buttons button {
+            margin: 0 0.5rem;
+        }
+    </style>
+</head>
+
+<body class="fundo-claro">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fa-solid fa-bars"></i>
+                <img src="assets/seu_condomnio_sistema_logo.jpeg" class="rounded float-start img-logo">
+                <span class="fs-5">Seu condominio</span>
+            </a>
+
+            <div class="col-sm-2 d-flex flex-column">
+                <ul class="navbar-nav d-flex flex-row ms-auto">
+                    <li class="nav-item d-none d-md-block">
+                        <span class="text-light font-weight-bold span-nome">Rogerio</span>
+                    </li>
+                    <li>
+                        <button type="button" class="btn btn-danger btn-sm">Sair</button>
+                    </li>
+                </ul>
+
+                <div class="d-flex mx-auto">
+                    <select class="form-select form-select-sm" style="width: auto;">
+                        <option selected>Bosque do Cerrado</option>
+                        <option value="1">Outro condominio</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="d-flex justify-content-end">
+            <button id="btncadastrar" class="btn btn-primary btn-com-icone">
+                <i class="fa-solid fa-plus fa-lg"></i>
+                Cadastrar Tarefa
+            </button>
+        </div>
+    </div>
+    <div class="container-fluid mb-4" id="accordionNovaTarefa">
+        <div class="accordion" id="accordionTarefa">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseTarefa" aria-expanded="true" aria-controls="collapseTarefa">
+                        Nova Tarefa
+                    </button>
+                </h2>
+                <div id="collapseTarefa" class="accordion-collapse collapse show" data-bs-parent="#accordionTarefa">
+                    <div class="accordion-body">
+                        <form id="formNovaTarefa">
+                            <div class="mb-3">
+                                <label for="nomeTarefa" class="form-label">Nome da Tarefa</label>
+                                <input type="text" class="form-control" id="nomeTarefa">
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="dataInicio" class="form-label">Inicio</label>
+                                    <div class="input-group">
+                                        <input type="date" class="form-control" id="dataInicio">
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <label for="dataConclusao" class="form-label">Conclusão</label>
+                                    <div class="input-group">
+                                        <input type="date" class="form-control" id="dataConclusao">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="custoEstimado" class="form-label">Custo Estimado (R$):</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">R$</span>
+                                        <input type="number" class="form-control" id="custoEstimado" placeholder="0,00">
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <label for="statusTarefa" class="form-label">Status da Tarefa :</label>
+
+                                    <select class="form-select form-select-sm" id="statusTarefa">
+                                        <option selected>Selecione o status</option>
+                                        <option value="concluido">Concluido</option>
+                                        <option value="pendente">Pendente</option>
+                                        <option value="andamento">Em Andamento</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="button" class="btn btn-secondary btn-com-icone" id="btnVoltar">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    Voltar
+                                </button>
+                                <button type="submit" class="btn btn-success btn-com-icone">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Salvar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid mb-4" id="accordionEditarTarefa">
+        <div class="accordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseEditarTarefa" aria-expanded="true"
+                        aria-controls="collapseEditarTarefa">
+
+                    </button>
+                </h2>
+                <div id="collapseEditarTarefa" class="accordion-collapse collapse show"
+                    data-bs-parent="#accordionEditarTarefa">
+                    <div class="accordion-body">
+                        <form id="formEditarTarefa">
+                            <div class="mb-3">
+                                <label for="nomeTarefaEditar" class="form-label">Nome da Tarefa:</label>
+                                <input type="text" class="form-control" id="nomeTarefaEditar">
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <label for="dataInicioEditar" class="form-label">Início:</label>
+                                    <input type="date" class="form-control" id="dataInicioEditar">
+                                </div>
+                                <div class="col-6">
+                                    <label for="dataConclusaoEditar" class="form-label">Conclusão:</label>
+                                    <input type="date" class="form-control" id="dataConclusaoEditar">
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-6">
+                                    <label for="custoEstimadoEditar" class="form-label">Custo Estimado (R$):</label>
+                                    <input type="text" class="form-control" id="custoEstimadoEditar">
+                                </div>
+                                <div class="col-6">
+                                    <label for="statusTarefaEditar" class="form-label">Status da Tarefa:</label>
+                                    <select class="form-select" id="statusTarefaEditar">
+                                        <option value="concluido">Concluído</option>
+                                        <option value="pendente">Pendente</option>
+                                        <option value="andamento">Em andamento</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="button" class="btn btn-secondary btn-com-icone" id="btnVoltarEditar">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    Voltar
+                                </button>
+                                <button type="button" class="btn btn-danger btn-com-icone" id="btnExcluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Excluir
+                                </button>
+                                <button type="submit" class="btn btn-success btn-com-icone" id="btnSalvarEdicao">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Salvar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid" id="listasTarefas">
+
+    </div>
+
+    <div id="custom-confirm-overlay" style="display: none;">
+        <div id="custom-confirm-box">
+            <div id="custom-confirm-message">Tem certeza que deseja excluir esta tarefa?</div>
+            <div id="custom-confirm-buttons">
+                <button id="btn-confirm-yes" class="btn btn-success"><i class="fa-solid fa-check"></i>Sim</button>
+                <button id="btn-confirm-no" class="btn btn-danger"><i class="fa-solid fa-xmark"></i>Não</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            // Nova função para carregar as tarefas do backend
+            function carregarTarefas() {
+                fetch('https://sua-api.com/api/tarefas')
+                    .then(response => response.json())
+                    .then(tarefas => {
+                        tarefas.forEach(tarefa => {
+                            adicionarTarefaAoDOM(tarefa);
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Erro ao carregar tarefas:', error);
+                    });
+            }
+
+            // Chame a função ao iniciar a página
+            carregarTarefas();
+
+            // função que garante que o accordion começa escondido
+            $('#accordionNovaTarefa').hide();
+            $('#accordionEditarTarefa').hide();
+
+            // No clique do botão "Cadastrar Tarefa", o accordion aparece
+            $('#btncadastrar').on('click', function () {
+                // Garante que o de edição está escondido
+                $('#accordionEditarTarefa').slideUp();
+                $('#accordionNovaTarefa').slideDown();
+            });
+
+            // No clique do botão "Voltar", o accordion some
+            $('#btnVoltar').on('click', function () {
+                event.preventDefault();
+                $('#accordionNovaTarefa').slideUp();
+            });
+
+            // Lógica do botão "Salvar"
+            $('#formNovaTarefa').on('submit', function (event) {
+
+                event.preventDefault();
+
+                // 1. Coletar os dados do formulário
+                var nomeTarefa = $('#nomeTarefa').val();
+                var dataInicio = $('#dataInicio').val();
+                var dataConclusao = $('#dataConclusao').val();
+                var custoEstimado = $('#custoEstimado').val();
+                var statusTarefa = $('#statusTarefa').val();
+
+                // 2. Criar um objeto com os dados para enviar ao backend
+                var dadosDaTarefa = {
+                    nome: nomeTarefa,
+                    dataInicio: dataInicio,
+                    dataConclusao: dataConclusao,
+                    custoEstimado: parseFloat(custoEstimado), // Converte para número
+                    status: statusTarefa
+                };
+
+                console.log("Nova Tarefa:", nomeTarefa);
+                console.log("Início:", dataInicio);
+                console.log("Conclusão:", dataConclusao);
+                console.log("custo:", custoEstimado);
+                console.log("status:", statusTarefa);
+
+                // 3. Fazer a requisição POST para o endpoint
+                fetch('https://sua-api.com/api/tarefas', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(dadosDaTarefa) // Converte o objeto para JSON
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            // Se a resposta não for OK, lança um erro para ser capturado pelo .catch()
+                            throw new Error('Erro ao cadastrar tarefa no servidor.');
+                        }
+                        return response.json(); // Processa a resposta JSON
+                    })
+                    .then(data => {
+                        // 4. Se a requisição for bem-sucedida, o backend retornará a tarefa criada.
+                        // É AQUI que você adiciona a tarefa ao DOM, garantindo que ela foi salva.
+                        adicionarTarefaAoDOM(data);
+
+                        // Em seguida, você limpa o formulário e o esconde.
+                        $('#accordionNovaTarefa').slideUp();
+                        $('#formNovaTarefa')[0].reset();
+                    })
+                    .catch(error => {
+                        // 5. Trata qualquer erro que possa ter ocorrido
+                        console.error('Erro ao cadastrar tarefa:', error);
+                        alert('Ocorreu um erro ao cadastrar a tarefa.');
+                    });
+
+                //Gerar um ID único para o novo accordion item
+                /* var novoId = 'collapse-' + new Date().getTime();
+ 
+                 var novoAccordionTarefa = `
+                 <div class="accordion-item mt-3" data-id="${novoId}">
+                     <h2 class="accordion-header" id="heading-${novoId}">
+                     <div class="d-flex justify-content-between align-items-center pe-4">
+                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                         data-bs-target="#${novoId}" aria-expanded="false" aria-controls="${novoId}">
+                         ${nomeTarefa}
+                         </button>
+                         <div class="d-flex">
+                             <button type="button" class="btn btn-warning btn-sm me-2 btn-editar-tarefa"
+                                 data-id="${novoId}"
+                                 data-nome="${nomeTarefa}"
+                                 data-inicio="${dataInicio}"
+                                 data-conclusao="${dataConclusao}"
+                                 data-custo="${custoEstimado}"
+                                 data-status="${statusTarefa}">
+                                 <i class="fa-solid fa-pencil"></i>
+                             </button>
+                         </div>
+                     </div>
+                     </h2>
+                     <div id="${novoId}" class="accordion-collapse collapse" aria-labelledby="heading-${novoId}"
+                         data-bs-parent="#listasTarefas">
+                         <div class="accordion-body">
+                             <div class="container-fluid">
+                                 <div class="row">
+                                     <div class="col-6">
+                                         <label class="fw-bold">Início:</label>
+                                         <p class="tarefa-inicio">${dataInicio}</p>
+                                     </div>
+                                     <div class="col-6">
+                                         <label class="fw-bold">Conclusão:</label>
+                                         <p class="tarefa-conclusao">${dataConclusao}</p>
+                                     </div>
+                                 </div>
+                                 <div class="row">
+                                     <div class="col-6">
+                                         <label class="fw-bold">Custo Estimado:</label>
+                                         <p class="tarefa-custo">R$ ${custoEstimado}</p>
+                                     </div>
+                                     <div class="col-6">
+                                         <label class="fw-bold">Status da Tarefa:</label>
+                                         <p class="tarefa-status">${statusTarefa}</p>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                 `;
+ 
+                 //Adicionar o novo item ao contêiner principal
+                 $('#listasTarefas').append(novoAccordionTarefa);
+ 
+                 //Fechar o formulário "Nova Tarefa"
+                 $('#accordionNovaTarefa').slideUp();
+ 
+                 //Limpar os campos do formulário
+                 $('#formNovaTarefa')[0].reset();
+                 */
+            });
+
+            function adicionarTarefaAoDOM(tarefa) {
+                var novoId = `collapse-${tarefa.id}`; // Usar o ID do backend
+                var novoAccordionTarefa = `
+        <div class="accordion-item mt-3" data-id="${tarefa.id}">
+            <h2 class="accordion-header" id="heading-${novoId}">
+                <div class="d-flex justify-content-between align-items-center pe-4">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#${novoId}" aria-expanded="false" aria-controls="${novoId}">
+                        ${tarefa.nome}
+                    </button>
+                    <div class="d-flex">
+                        <button type="button" class="btn btn-warning btn-sm me-2 btn-editar-tarefa"
+                            data-id="${tarefa.id}"
+                            data-nome="${tarefa.nome}"
+                            data-inicio="${tarefa.dataInicio}"
+                            data-conclusao="${tarefa.dataConclusao}"
+                            data-custo="${tarefa.custoEstimado}"
+                            data-status="${tarefa.status}">
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
+                    </div>
+                </div>
+            </h2>
+            <div id="${novoId}" class="accordion-collapse collapse" aria-labelledby="heading-${novoId}"
+                data-bs-parent="#listasTarefas">
+                <div class="accordion-body">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-6">
+                                <label class="fw-bold">Início:</label>
+                                <p class="tarefa-inicio">${tarefa.dataInicio}</p>
+                            </div>
+                            <div class="col-6">
+                                <label class="fw-bold">Conclusão:</label>
+                                <p class="tarefa-conclusao">${tarefa.dataConclusao}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <label class="fw-bold">Custo Estimado:</label>
+                                <p class="tarefa-custo">R$ ${tarefa.custoEstimado}</p>
+                            </div>
+                            <div class="col-6">
+                                <label class="fw-bold">Status da Tarefa:</label>
+                                <p class="tarefa-status">${tarefa.status}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+                $('#listasTarefas').append(novoAccordionTarefa);
+            };
+
+
+            //Lógica do botão "Editar"
+
+            // Usa .on('click', ...) para botões criados dinamicamente
+            $('#listasTarefas').on('click', '.btn-editar-tarefa', function () {
+                // Esconde o formulário de cadastro, se estiver visível
+                $('#accordionNovaTarefa').slideUp();
+
+                // Pega os dados do botão clicado usando o método .data()
+                var idTarefa = $(this).data('id');
+                var nomeTarefa = $(this).data('nome');
+                var dataInicio = $(this).data('inicio');
+                var dataConclusao = $(this).data('conclusao');
+                var custoEstimado = $(this).data('custo');
+                var statusTarefa = $(this).data('status');
+
+                // Salva o ID da tarefa que está sendo editada em um campo escondido
+                // para usarmos depois na função de salvar edição
+                $('#formEditarTarefa').data('idTarefaEmEdicao', idTarefa);
+
+                // Preenche o formulário de edição com os dados da tarefa
+                $('#nomeTarefaEditar').val(nomeTarefa);
+                $('#dataInicioEditar').val(dataInicio);
+                $('#dataConclusaoEditar').val(dataConclusao);
+                $('#custoEstimadoEditar').val(custoEstimado);
+                $('#statusTarefaEditar').val(statusTarefa);
+
+                // Mostra o formulário de edição
+                $('#accordionEditarTarefa').slideDown();
+            });
+
+            //Lógica do clique no botão "Voltar" (do formulário de edição)
+            $('#btnVoltarEditar').on('click', function (event) {
+                event.preventDefault();
+
+                //Simplesmente esconde o formulário de edição
+                $('#accordionEditarTarefa').slideUp();
+            });
+
+            //Lógica do botão "Salvar" (do formulário de edição)
+
+            $('#formEditarTarefa').on('submit', function (event) {
+                event.preventDefault();
+
+                //Pega o ID da tarefa que está sendo editada
+                var idTarefa = $(this).data('idTarefaEmEdicao');
+
+                var novoNome = $('#nomeTarefaEditar').val();
+                var novoDataInicio = $('#dataInicioEditar').val();
+                var novoDataConclusao = $('#dataConclusaoEditar').val();
+                var novoCusto = $('#custoEstimadoEditar').val();
+                var novoStatus = $('#statusTarefaEditar').val();
+
+                console.log("Tarefa editada:", novoNome);
+
+                var dadosAtualizados = {
+                    nome: novoNome,
+                    dataInicio: novoDataInicio,
+                    dataConclusao: novoDataConclusao,
+                    custoEstimado: parseFloat(novoCusto),
+                    status: novoStatus
+                };
+
+                // 4. Faz a requisição PUT para o endpoint de edição
+                fetch(`https://sua-api.com/api/tarefas/${idTarefa}`, {
+                    method: 'PUT', // Método HTTP correto para edição
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(dadosAtualizados) // Envia os dados como JSON
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            // Se a resposta não for OK, lança um erro
+                            throw new Error('Falha ao atualizar a tarefa.');
+                        }
+                        return response.json(); // Retorna a tarefa atualizada do servidor
+                    })
+                    .then(tarefaAtualizada => {
+                        // 5. Se a requisição for bem-sucedida, o backend retornará a tarefa atualizada.
+                        // É AQUI que você atualiza o DOM, garantindo que os dados estão corretos.
+
+                        var itemTarefa = $(`[data-id="${idTarefa}"]`);
+
+                        // Atualiza o título do accordion
+                        itemTarefa.find('.accordion-button').text(tarefaAtualizada.nome);
+
+                        // Atualiza os parágrafos com os detalhes
+                        itemTarefa.find('.tarefa-inicio').text(tarefaAtualizada.dataInicio);
+                        itemTarefa.find('.tarefa-conclusao').text(tarefaAtualizada.dataConclusao);
+                        itemTarefa.find('.tarefa-custo').text(`R$ ${tarefaAtualizada.custoEstimado}`);
+                        itemTarefa.find('.tarefa-status').text(tarefaAtualizada.status);
+
+                        // Atualiza os data attributes do botão de edição com os novos valores
+                        var botaoEditar = itemTarefa.find('.btn-editar-tarefa');
+                        botaoEditar.data('nome', tarefaAtualizada.nome);
+                        botaoEditar.data('inicio', tarefaAtualizada.dataInicio);
+                        botaoEditar.data('conclusao', tarefaAtualizada.dataConclusao);
+                        botaoEditar.data('custo', tarefaAtualizada.custoEstimado);
+                        botaoEditar.data('status', tarefaAtualizada.status);
+
+                        // Esconde o formulário após salvar
+                        $('#accordionEditarTarefa').slideUp();
+                    })
+                    .catch(error => {
+                        // 6. Trata qualquer erro de rede ou do servidor
+                        console.error('Erro ao atualizar tarefa:', error);
+                        alert('Ocorreu um erro ao atualizar a tarefa. Tente novamente.');
+                    });
+
+                //Encontra o item do accordion correspondente pelo seu data-id
+                // var itemTarefa = $(`[data-id="${idTarefa}"]`);
+
+                //Atualiza os dados no HTML
+
+                //Atualiza o título do accordion
+                // itemTarefa.find('.accordion-button').text(novoNome);
+
+                //Atualiza os parágrafos com os detalhes
+                /*itemTarefa.find('.tarefa-inicio').text(novoDataInicio);
+                itemTarefa.find('.tarefa-conclusao').text(novoDataConclusao);
+                itemTarefa.find('.tarefa-custo').text(`R$ ${novoCusto}`);
+                itemTarefa.find('.tarefa-status').text(novoStatus);
+
+                //Atualiza os data attributes do botão de edição com os novos valores
+
+                //ISSO É ESSENCIAL PARA QUE A PRÓXIMA EDIÇÃO FUNCIONE!
+                var botaoEditar = itemTarefa.find('.btn-editar-tarefa');
+                botaoEditar.data('nome', novoNome);
+                botaoEditar.data('inicio', novoDataInicio);
+                botaoEditar.data('conclusao', novoDataConclusao);
+                botaoEditar.data('custo', novoCusto);
+                botaoEditar.data('status', novoStatus);
+
+                // Esconde o formulário após salvar
+                $('#accordionEditarTarefa').slideUp();
+                */
+            });
+
+            var idTarefaParaExcluir = null;
+            // Lógica para o botão "Excluir"
+            $('#btnExcluir').on('click', function () {
+                // Pega o ID da tarefa que está sendo editada
+                idTarefaParaExcluir = $('#formEditarTarefa').data('idTarefaEmEdicao');
+
+                // Exibe o modal
+                $('#custom-confirm-overlay').fadeIn(300); // .fadeIn() para uma animação suave
+            });
+
+            // Esta função REALIZA a exclusão
+            $('#btn-confirm-yes').on('click', function () {
+
+                // 1. Faz a requisição DELETE para o endpoint do backend
+                fetch(`https://sua-api.com/api/tarefas/${idTarefaParaExcluir}`, {
+                    method: 'DELETE' // Método HTTP para exclusão
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            // Se a resposta não for OK, lança um erro
+                            throw new Error('Falha ao excluir a tarefa.');
+                        }
+                        // 2. Se a exclusão for bem-sucedida no backend, remove o item do DOM
+                        $(`[data-id="${idTarefaParaExcluir}"]`).remove();
+
+                        // 3. Esconde o formulário de edição e o modal de confirmação
+                        $('#accordionEditarTarefa').slideUp();
+                        $('#custom-confirm-overlay').fadeOut(300);
+                    })
+                    .catch(error => {
+                        // 4. Trata qualquer erro de rede ou do servidor
+                        console.error('Erro ao excluir tarefa:', error);
+                        alert('Ocorreu um erro ao excluir a tarefa. Tente novamente.');
+                        // Se der erro, o modal ainda precisa ser escondido
+                        $('#custom-confirm-overlay').fadeOut(300);
+                    });
+
+                // Encontra o item do accordion correspondente pelo seu data-id e o remove
+                /*$(`[data-id="${idTarefaParaExcluir}"]`).remove();
+
+                // Esconde o formulário de edição
+                $('#accordionEditarTarefa').slideUp();
+
+                // Esconde o modal
+                $('#custom-confirm-overlay').fadeOut(300);
+                */
+            });
+
+
+            // Lógica do botão "Cancelar" DENTRO do modal
+            $('#btn-confirm-no').on('click', function () {
+                // Apenas esconde o modal, sem excluir nada
+                $('#custom-confirm-overlay').fadeOut(300);
+            });
+
+        });
+    </script>
+</body>
